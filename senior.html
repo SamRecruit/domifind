@@ -33,7 +33,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo span{color:var(--terra)}
 .logo-txt{display:flex;flex-direction:column;line-height:1}
 .tagline{font-family:Manrope,sans-serif;font-size:.8rem;font-weight:700;color:var(--sea);letter-spacing:.03em;margin-top:3px}
-.langsel{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E3B4A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);border-radius:999px;padding:7px 28px 7px 13px;font:700 .8rem Manrope,sans-serif;color:var(--sea);cursor:pointer}
 .senior-band{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
 .senior-band b{font-family:Fraunces,serif;color:var(--sea);font-size:1.1rem;display:block}
 .senior-band span{color:var(--muted);font-size:.92rem}
@@ -291,6 +290,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 .sr-parents p{opacity:.9;font-size:1.05rem}
 .sr-langs{text-align:center;font-weight:700;color:var(--sea);margin-top:12px;font-size:1.05rem}
 section.sr{padding:50px 0}
+.langdd{position:relative}
+.langbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 14px;font:700 .82rem Manrope,sans-serif;color:var(--sea);white-space:nowrap;box-shadow:0 2px 8px rgba(14,59,74,.06);transition:.2s}
+.langbtn:hover,.langdd.open .langbtn{border-color:var(--aqua)}
+.langbtn .caret{width:10px;height:6px;color:var(--muted);transition:.2s}
+.langdd.open .caret{transform:rotate(180deg)}
+.flag{display:inline-flex;width:20px;height:14px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(14,59,74,.15);flex:0 0 auto}
+.flag svg{width:100%;height:100%;display:block}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;min-width:170px;display:none;z-index:60}
+.langdd.open .langmenu{display:block}
+.langmenu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;background:none;border:none;border-radius:9px;padding:9px 12px;font:600 .92rem Manrope,sans-serif;color:var(--ink);text-align:left}
+.langmenu button:hover{background:var(--sand)}
+.langmenu button.on{background:#E8F1F3;color:var(--sea);font-weight:700}
+.navlinks a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -302,7 +314,7 @@ section.sr{padding:50px 0}
       <span class="logo-txt"><span class="wm">Domi<span>find</span></span><small class="tagline">Your home, found.</small></span>
     </a>
     <div class="navlinks">
-      <select class="langsel" id="langSel" data-dyn aria-label="Language"><option value="en">EN</option><option value="el">ΕΛ</option><option value="ru">RU</option><option value="pl">PL</option><option value="de">DE</option><option value="sv">SV</option></select>
+      <div class="langdd" id="langDD" data-dyn><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span id="langCur">EN</span><span class="flag" id="langFlag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><div class="langmenu" id="langMenu" role="listbox"><button type="button" role="option" data-lang="en"><span>English</span><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span></button><button type="button" role="option" data-lang="el"><span>Ελληνικά</span><span class="flag"><svg viewBox="0 0 27 18" preserveAspectRatio="none"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></span></button><button type="button" role="option" data-lang="ru"><span>Русский</span><span class="flag"><svg viewBox="0 0 9 6" preserveAspectRatio="none"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></span></button><button type="button" role="option" data-lang="pl"><span>Polski</span><span class="flag"><svg viewBox="0 0 8 5" preserveAspectRatio="none"><rect width="8" height="2.5" fill="#fff"/><rect y="2.5" width="8" height="2.5" fill="#DC143C"/></svg></span></button><button type="button" role="option" data-lang="de"><span>Deutsch</span><span class="flag"><svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></span></button><button type="button" role="option" data-lang="sv"><span>Svenska</span><span class="flag"><svg viewBox="0 0 16 10" preserveAspectRatio="none"><rect width="16" height="10" fill="#006AA7"/><path d="M6 0v10M0 5h16" stroke="#FECC00" stroke-width="2"/></svg></span></button></div></div>
       <a href="index.html#how">How it works</a>
       <a href="index.html#why">Why Domifind</a>
       <a href="senior.html">Senior</a>
@@ -392,10 +404,21 @@ const TITLES={en:"Domifind Senior — Easy homes in Cyprus for retirees",el:"Dom
 function applyLang(l){
   document.documentElement.lang=l;
   TXT.forEach(o=>{const k=o.en.trim(),D=DICT[l];o.n.nodeValue=(D&&D[k])?o.en.replace(k,D[k]):o.en});
-  $("#langSel").value=l; document.title=TITLES[l]||TITLES.en;
+  setLangUI(l); document.title=TITLES[l]||TITLES.en;
   try{localStorage.setItem("domifind-lang",l)}catch(e){}
 }
-$("#langSel").onchange=e=>applyLang(e.target.value);
+const LANG_SHORT={"en":"EN","el":"ΕΛ","ru":"RU","pl":"PL","de":"DE","sv":"SV"};
+function setLangUI(l){ const dd=document.getElementById("langDD"); if(!dd) return;
+  document.getElementById("langCur").textContent=LANG_SHORT[l]||"EN";
+  const b=dd.querySelector('.langmenu [data-lang="'+l+'"]'); if(b) document.getElementById("langFlag").innerHTML=b.querySelector(".flag").innerHTML;
+  dd.querySelectorAll(".langmenu button").forEach(x=>x.classList.toggle("on",x.dataset.lang===l)); }
+(function(){ const dd=document.getElementById("langDD"), btn=document.getElementById("langBtn");
+  const close=()=>{dd.classList.remove("open");btn.setAttribute("aria-expanded","false")};
+  btn.onclick=e=>{e.stopPropagation(); const o=dd.classList.toggle("open"); btn.setAttribute("aria-expanded",o)};
+  dd.querySelectorAll(".langmenu button").forEach(b=>b.onclick=()=>{close(); applyLang(b.dataset.lang)});
+  document.addEventListener("click",e=>{ if(!dd.contains(e.target)) close() });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close() });
+})();
 let start="en";
 try{start=localStorage.getItem("domifind-lang")||""}catch(e){}
 if(!start){const nl=(navigator.language||"").toLowerCase().slice(0,2);start=["ru","el","pl","de","sv"].includes(nl)?nl:"en";}
