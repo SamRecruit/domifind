@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domifind Senior — Easy homes in Cyprus for retirees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0E3B4A; --sea2:#14566B; --aqua:#3FA7B5; --terra:#D9734E; --terra2:#C25E3A;
+  --sand:#F7F1E8; --sand2:#EFE5D6; --ink:#1D2A30; --muted:#5E6E75; --line:#E2D7C6; --white:#fff;
+  --r:18px; --shadow:0 10px 40px rgba(14,59,74,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;color:var(--sea)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+button{font-family:inherit;cursor:pointer}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,241,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:1.5rem;font-weight:700;color:var(--sea);text-decoration:none}
+.logo svg.mark{width:30px;height:36px;flex:0 0 auto}
+.wm{font-style:italic;white-space:nowrap}
+.logo .wm{color:var(--sea)}.logo .wm span{color:var(--terra)}
+.tagline{white-space:nowrap}
+.navlinks a.btn-primary{color:#fff;white-space:nowrap}
+@media(max-width:560px){.navlinks a.btn-primary{display:none}.logo{font-size:1.3rem;gap:8px}.langsw button{padding:6px 9px}}
+.logo span{color:var(--terra)}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.tagline{font-family:Manrope,sans-serif;font-size:.8rem;font-weight:700;color:var(--sea);letter-spacing:.03em;margin-top:3px}
+.langsel{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E3B4A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);border-radius:999px;padding:7px 28px 7px 13px;font:700 .8rem Manrope,sans-serif;color:var(--sea);cursor:pointer}
+.senior-band{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
+.senior-band b{font-family:Fraunces,serif;color:var(--sea);font-size:1.1rem;display:block}
+.senior-band span{color:var(--muted);font-size:.92rem}
+.senior-band a{color:var(--terra2);font-weight:700;text-decoration:none;white-space:nowrap}
+.langsw{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langsw button{border:none;background:none;padding:6px 11px;border-radius:999px;font-weight:700;font-size:.8rem;color:var(--muted)}
+.langsw button.on{background:var(--sea);color:#fff}
+.chip.must::before{content:"★ "}
+.navlinks{display:flex;gap:26px;align-items:center;font-weight:600;font-size:.95rem}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--sea)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:13px 24px;font-weight:700;font-size:1rem;text-decoration:none;transition:.2s}
+.btn-primary{background:var(--terra);color:#fff;box-shadow:0 6px 18px rgba(217,115,78,.35)}
+.btn-primary:hover{background:var(--terra2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--sea);border:1.5px solid var(--sea)}
+.btn-ghost:hover{background:var(--sea);color:#fff}
+.btn-sm{padding:9px 18px;font-size:.9rem}
+@media(max-width:760px){.navlinks a:not(.btn){display:none}.navlinks{gap:10px}}
+@media(max-width:420px){.navlinks .btn-sm{padding:8px 12px;font-size:.8rem}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;background:var(--sea);border:none;border-radius:999px;padding:10px 20px;font-size:1rem;font-weight:800;letter-spacing:.01em;color:#fff;box-shadow:0 8px 22px rgba(14,59,74,.25)}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:#3DDC97;display:inline-block;box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:pulse 2s infinite}
+@media(max-width:560px){.eyebrow{font-size:.82rem;padding:9px 15px;gap:8px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.7)}70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.05;margin:18px 0 18px}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero p.lead{font-size:1.32rem;line-height:1.5;color:#33474D;font-weight:600;max-width:560px;margin-bottom:10px}
+.hero p.lead strong{color:var(--sea);font-weight:800}
+.free-tag{display:inline-block;background:#E8F1F3;color:var(--sea);font-weight:700;font-size:1.2rem;border-radius:999px;padding:4px 14px}
+@media(max-width:620px){.free-tag{font-size:1rem;border-radius:14px}}
+.lead-q{display:block;font-family:Fraunces,Georgia,serif;font-size:1.65rem;font-weight:700;color:var(--sea);line-height:1.2;margin-bottom:8px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 24px}
+.hero-cta .btn{padding:17px 28px;font-size:1.12rem}
+.hero-cta .btn-primary{box-shadow:0 10px 26px rgba(217,115,78,.42)}
+.hero-cta .btn-ghost{border-width:2px}
+@media(max-width:620px){.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{justify-content:center;text-align:center;padding:18px 16px;font-size:1.04rem}}
+.timesave{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #F1CDBB;border-radius:16px;padding:10px 18px 10px 10px;margin-bottom:18px;font-family:Fraunces,Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--sea)}
+.checked{margin-top:40px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.checked h3{grid-column:1/-1;font-family:Fraunces,Georgia,serif;font-size:1.6rem;color:var(--sea);margin:0 0 4px}
+.checked .ck{display:flex;gap:10px;align-items:flex-start;font-size:1.02rem}
+.checked .ck-i{flex:0 0 26px;height:26px;border-radius:50%;background:#3E9B6B;color:#fff;display:grid;place-items:center;font-weight:800}
+@media(max-width:700px){.checked{grid-template-columns:1fr;padding:22px 20px}.checked h3{font-size:1.3rem}}
+.timesave .ts-n{color:var(--terra);font-weight:800}
+.ts-stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:18px}
+.ts-stack .timesave{margin:0}
+.timesave .ic{width:40px;height:40px;border-radius:12px;background:#FDF1EB;display:grid;place-items:center;font-size:1.25rem}
+.trust{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);font-weight:600}
+.trust b{color:var(--sea)}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;border-radius:28px;box-shadow:var(--shadow)}
+.float-card{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;font-size:.85rem;font-weight:600;display:flex;gap:10px;align-items:center}
+.float-card .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
+.fc1{left:-18px;bottom:40px}.fc2{right:-10px;top:30px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.fc1{left:8px}.fc2{right:8px}}
+
+/* SECTIONS */
+section{padding:80px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(1.9rem,3.5vw,2.7rem);margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:10px;display:block}
+
+.pain{background:var(--sea);color:#E7F1F3}
+.pain h2{color:#fff}.pain .sec-head p{color:#A9C7CD}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pain-col{border-radius:var(--r);padding:30px}
+.pain-col.before{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.pain-col.after{background:#fff;color:var(--ink)}
+.pain-col h3{font-size:1.35rem;margin-bottom:16px}
+.pain-col.before h3{color:#F3B9A3}
+.pain-col ul{list-style:none;display:grid;gap:12px}
+.pain-col li{display:flex;gap:12px;align-items:flex-start}
+.pain-col li span{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.before li span{background:rgba(243,185,163,.15);color:#F3B9A3}
+.after li span{background:#E2F4EC;color:#1F8A5B}
+@media(max-width:760px){.pain-grid{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line);position:relative}
+.step .num{font-family:Fraunces,serif;font-size:2.4rem;color:var(--terra);line-height:1}
+.step h3{font-size:1.2rem;margin:12px 0 8px}
+.step p{color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.promise{background:linear-gradient(135deg,#FCE9DF,#F7F1E8);border:1px solid #F1CDBB;border-radius:28px;padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
+.promise .big{font-family:Fraunces,serif;font-size:4.2rem;color:var(--terra);line-height:1}
+.promise h3{font-size:1.7rem;margin-bottom:6px}
+.promise p{color:var(--muted)}
+@media(max-width:760px){.promise{grid-template-columns:1fr;text-align:center;padding:30px}}
+
+/* WIZARD */
+#brief{background:var(--sand2)}
+.wizard{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media(max-width:980px){.wizard{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.progress{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.progress button{flex:1;min-width:110px;background:none;border:none;padding:16px 10px;font-weight:700;font-size:.85rem;color:#9AA7AC;border-bottom:3px solid transparent;white-space:nowrap}
+.progress button.active{color:var(--sea);border-color:var(--terra)}
+.progress button.done{color:var(--sea2)}
+.progress button.done::before{content:"✓ ";color:#2DB37A}
+.pane{display:none;padding:32px}
+.pane.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pane h3{font-size:1.5rem;margin-bottom:4px}
+.pane .hint{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+.q{margin-bottom:26px}
+.q label.t{display:block;font-weight:700;margin-bottom:10px;font-size:.95rem}
+.q label.t small{font-weight:500;color:var(--muted)}
+.seg{display:inline-flex;background:var(--sand);border-radius:999px;padding:5px;gap:4px}
+.seg button{border:none;background:none;padding:10px 26px;border-radius:999px;font-weight:700;color:var(--muted);font-size:1rem}
+.seg button.on{background:var(--sea);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:10px}   /* 8 property types: neat 4 x 2 rectangle */
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;text-align:center;font-weight:600;font-size:.9rem;color:var(--ink);transition:.15s}
+.tile .ic{font-size:1.5rem;display:block;margin-bottom:4px}
+.tile:hover{border-color:var(--aqua)}
+.tile.on{border-color:var(--terra);background:#FDF1EB;color:var(--terra2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:600;font-size:.88rem;color:var(--ink);transition:.15s}
+.chip:hover{border-color:var(--aqua)}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip.must.on{background:var(--terra);border-color:var(--terra)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+select,input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(63,167,181,.18)}
+textarea{min-height:96px;resize:vertical}
+.field-l{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.05em}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;border-top:1px solid var(--line);background:#FCFAF6}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;cursor:pointer;user-select:none}
+.toggle input{width:20px;height:20px;accent-color:var(--terra)}
+
+/* MAP */
+.mapbox{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.mapbox{grid-template-columns:1fr}}
+.cymap{background:linear-gradient(180deg,#D7EEF2,#BFE3EA);border-radius:18px;padding:10px}
+.cymap svg{width:100%;height:auto;display:block}
+.district{fill:#F6EDDF;stroke:#fff;stroke-width:2.5;cursor:pointer;transition:.2s}
+.district:hover{fill:#F3D9C6}
+.district.on{fill:var(--terra)}
+.dlabel{font-family:Manrope;font-weight:700;font-size:13px;fill:var(--sea);pointer-events:none}
+.dlabel.on{fill:#fff}
+.areas-col h4{font-family:Fraunces,serif;color:var(--sea);font-size:1.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 12px}
+.areas-col .empty{color:var(--muted);font-size:.92rem;background:var(--sand);border-radius:12px;padding:16px}
+.area-group{margin-bottom:16px}
+
+/* SUMMARY */
+.summary{position:sticky;top:88px;background:var(--sea);color:#DCEBEE;border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.summary h3{color:#fff;font-size:1.3rem;margin-bottom:4px}
+.summary .sub{font-size:.85rem;color:#93B8C0;margin-bottom:18px}
+.sum-row{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.9rem}
+.sum-row b{display:block;color:#fff;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;color:#F3B9A3}
+.sum-row .v{color:#fff}
+.sum-row .v.empty{color:#6F98A1;font-style:italic}
+.meter{height:8px;background:rgba(255,255,255,.12);border-radius:9px;margin:16px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),#7AD7B5);width:0;transition:.4s}
+.meter-l{font-size:.8rem;color:#93B8C0}
+
+/* REVIEW / SEND */
+.review{background:var(--sand);border-radius:16px;padding:18px;font-size:.92rem;white-space:pre-wrap;font-family:Manrope;max-height:320px;overflow:auto;border:1px solid var(--line)}
+.send-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+@media(max-width:620px){.send-grid{grid-template-columns:1fr}}
+.send{border-radius:16px;padding:18px;text-align:center;font-weight:700;text-decoration:none;border:none;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+.send small{font-weight:500;font-size:.78rem;opacity:.85}
+.send.ok{width:100%;margin-top:18px;background:var(--terra);color:#fff;font-size:1.25rem;padding:20px;cursor:pointer;transition:.15s}
+.send.ok:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.send.ok:disabled{opacity:.7;cursor:wait;transform:none}
+.send-err{display:none;color:#C2412D;font-weight:600;font-size:.9rem;text-align:center;margin:10px 0 0}
+.send-err a{color:var(--sea);text-decoration:underline}
+.foot-wa{color:inherit;text-decoration:none;font-weight:600}
+.sent-box{text-align:center;background:#EEF6F1;border:2px solid #3E9B6B;border-radius:16px;padding:26px 18px;margin-top:18px}
+.sent-ic{width:54px;height:54px;border-radius:50%;background:#3E9B6B;color:#fff;font-size:1.7rem;font-weight:800;display:grid;place-items:center;margin:0 auto 10px}
+.sent-box h4{font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--sea);margin:0 0 6px}
+.sent-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.sent-box p{margin:4px 0;font-size:1.02rem} .sent-box b{color:var(--terra)} .sent-sub{color:var(--muted)}
+.success{display:none;text-align:center;padding:30px 10px}
+.success .tick{width:74px;height:74px;border-radius:50%;background:#E2F4EC;color:#1F8A5B;font-size:2.2rem;display:grid;place-items:center;margin:0 auto 14px}
+.q.missing label.t,.q.missing .field-l{color:#C2412D}
+.missing-box{outline:2px solid #F3B9A3;outline-offset:6px;border-radius:12px}
+.modal{position:fixed;inset:0;background:rgba(14,59,74,.45);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal.show{display:flex;animation:fade .2s ease}
+.modal-box{background:#fff;border-radius:22px;padding:28px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.modal-box h3{font-size:1.4rem;margin-bottom:4px}
+.modal-box p{color:var(--muted);margin-bottom:18px;font-size:.95rem}
+.dlv-opts{display:grid;gap:10px}
+.dlv-opts button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-weight:700;font-size:1rem;text-align:left;color:var(--ink)}
+.dlv-opts button:hover{border-color:var(--aqua)}
+.dlv-opts button.on{border-color:var(--terra);background:#FDF1EB;color:var(--terra2)}
+.req-pill{display:inline-block;background:#FDECE8;color:#C2412D;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.modal-cancel{margin-top:14px;background:none;border:none;color:var(--muted);font-weight:600;text-decoration:underline}
+.dlv-note{display:none;margin-top:12px;font-size:.92rem;color:var(--sea2);font-weight:600}
+.dlv-note button{background:none;border:none;color:var(--terra);font-weight:700;text-decoration:underline;margin-left:6px}
+.q.row.missing-box{outline:none}
+.q.row.missing-box select{outline:2px solid #F3B9A3;outline-offset:6px}
+.q.row > .inline-err{grid-column:1/-1;margin-top:4px}
+.q.row.budget-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.budget-line .bl-t{font-size:1.1rem;font-weight:600;color:var(--ink)}
+.budget-line select{flex:1 1 200px;min-width:0}
+.budget-line > .inline-err{flex-basis:100%}
+@media(max-width:620px){.budget-line select{flex:1 1 calc(100% - 100px)} .budget-line .bl-t{flex:0 0 84px}}
+.inline-err{display:none;color:#C2412D;font-size:.86rem;font-weight:600;margin-top:12px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 28px}
+.lg{display:flex;align-items:center;gap:12px;background:var(--sand);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px}
+.lg-chip{flex:0 0 auto;min-width:52px;text-align:center;border-radius:999px;padding:9px 14px;font-weight:800;font-size:1.05rem;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.lg-chip.nice{background:var(--sea);border-color:var(--sea);color:#fff}
+.lg-chip.must{background:var(--terra);border-color:var(--terra);color:#fff}
+.lg b{display:block;font-size:.95rem;color:var(--muted);font-weight:600}
+.lg-res{display:block;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-size:1.22rem;font-weight:700;color:var(--ink);line-height:1.2}
+.lg-res.nice{color:var(--sea)} .lg-res.must{color:var(--terra)}
+.lg-res.nice,.lg-res.must{display:flex;align-items:center;gap:7px}
+.gold-ic{width:1.1em;height:1.1em;flex:0 0 auto;fill:#D9A21B} .lg-res.must .gold-ic{width:1.3em;height:1.3em;margin-left:-3px}
+@media(max-width:700px){.legend{grid-template-columns:1fr}}
+.err{color:#C2412D;font-size:.88rem;font-weight:600;margin-top:8px;display:none}
+
+/* WHY / FAQ */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.why .card .ic{font-size:1.8rem}
+.why .card h3{font-size:1.15rem;margin:10px 0 6px}
+.why .card p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.faq{max-width:780px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;color:var(--sea)}
+summary::after{content:"+";font-size:1.4rem;color:var(--terra)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding-bottom:18px}
+
+.cta-band{background:var(--terra);color:#fff;border-radius:28px;padding:52px;text-align:center}
+.cta-band h2{color:#fff;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:10px}
+.cta-band p{opacity:.9;margin-bottom:24px}
+.cta-band .btn{background:#fff;color:var(--terra2)}
+footer{padding:40px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;transition:.3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.sr-hero{padding:70px 0 40px;text-align:center}
+.sr-hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:14px auto 18px;max-width:780px}
+.sr-hero p{max-width:640px;margin:0 auto 10px;color:var(--muted);font-size:1.12rem}
+.sr-hero .btn{margin-top:22px}
+.sr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.sr-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.sr-card .ic{font-size:1.7rem;margin-bottom:8px}
+.sr-card h3{font-size:1.15rem;margin-bottom:6px}
+.sr-card p{color:var(--muted);font-size:.95rem}
+.sr-h2{font-size:clamp(1.7rem,3.5vw,2.4rem);text-align:center}
+.sr-step .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.sr-parents{background:var(--sea);color:#fff;border-radius:28px;padding:44px;max-width:860px;margin:0 auto;text-align:center}
+.sr-parents h2{color:#fff;margin-bottom:12px}
+.sr-parents p{opacity:.9;font-size:1.05rem}
+.sr-langs{text-align:center;font-weight:700;color:var(--sea);margin-top:12px;font-size:1.05rem}
+section.sr{padding:50px 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 40 48" fill="none" class="mark"><path d="M5 47 V19 A15 15 0 0 1 35 19 V47 Z" fill="#0E3B4A"/><path d="M10 47 V20 A10 10 0 0 1 30 20 V47 Z" fill="#CFE9EE"/><circle cx="20" cy="24" r="4.6" fill="#D9734E"/><rect x="10" y="32" width="20" height="15" fill="#3FA7B5"/><path d="M12.5 37.5 q1.9 -1.5 3.8 0 t3.8 0 t3.8 0 t3.8 0" stroke="#F7F1E8" stroke-width="1.2" fill="none"/></svg>
+      <span class="logo-txt"><span class="wm">Domi<span>find</span></span><small class="tagline">Your home, found.</small></span>
+    </a>
+    <div class="navlinks">
+      <select class="langsel" id="langSel" data-dyn aria-label="Language"><option value="en">EN</option><option value="el">ΕΛ</option><option value="ru">RU</option><option value="pl">PL</option><option value="de">DE</option><option value="sv">SV</option></select>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#why">Why Domifind</a>
+      <a href="senior.html">Senior</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#brief" class="btn btn-primary btn-sm">Start my search</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sr-hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Domifind Senior</span>
+    <h1>Your calm, easy home in Cyprus</h1>
+    <p>Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?</p>
+    <p><strong>We find homes in Cyprus that are easy to live in, close to care and close to life.</strong></p>
+    <span class="free-tag">100% free until you decide</span><br>
+    <a href="index.html#brief" class="btn btn-primary">Describe my ideal home →</a>
+  </div>
+</header>
+
+<section class="sr">
+  <div class="wrap">
+    <h2 class="sr-h2">What we look for in every home</h2>
+    <div class="sr-grid">
+      <div class="sr-card"><div class="ic">🏠</div><h3>Easy access</h3><p>Ground floor, bungalow, or a building with a lift. No difficult stairs.</p></div>
+      <div class="sr-card"><div class="ic">🏥</div><h3>Close to care</h3><p>A short drive to hospitals and clinics, with a pharmacy nearby.</p></div>
+      <div class="sr-card"><div class="ic">🛒</div><h3>Close to daily life</h3><p>Shops, cafés and the seafront within easy reach.</p></div>
+      <div class="sr-card"><div class="ic">🌿</div><h3>Peaceful and safe</h3><p>Quiet neighbourhoods, often with an international community.</p></div>
+      <div class="sr-card"><div class="ic">🔧</div><h3>Low maintenance</h3><p>Homes that are simple to look after, so you can enjoy your time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sr">
+  <div class="wrap">
+    <h2 class="sr-h2">How it works</h2>
+    <div class="sr-grid">
+      <div class="sr-card sr-step"><div class="n">1</div><h3>Tell us what you need</h3><p>Your budget, preferred area, and any mobility or health needs.</p></div>
+      <div class="sr-card sr-step"><div class="n">2</div><h3>Receive your shortlist</h3><p>3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.</p></div>
+      <div class="sr-card sr-step"><div class="n">3</div><h3>Visit from home</h3><p>We show you each home by live video call. No need to fly over until you're ready.</p></div>
+      <div class="sr-card sr-step"><div class="n">4</div><h3>Decide with confidence</h3><p>When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sr">
+  <div class="wrap">
+    <div class="sr-parents">
+      <h2>Buying for your parents?</h2>
+      <p>Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sr">
+  <div class="wrap">
+    <h2 class="sr-h2">We speak your language</h2>
+    <p class="sr-langs" data-dyn>English · Ελληνικά · Русский · Polski · Deutsch · Svenska</p>
+  </div>
+</section>
+
+<section class="sr" style="padding-top:10px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Start your search</h2>
+      <p>Three minutes to describe it. We'll do the rest.</p>
+      <a href="index.html#brief" class="btn">Find my home →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo" style="font-size:1.25rem"><svg viewBox="0 0 40 48" fill="none" class="mark" style="width:24px;height:29px"><path d="M5 47 V19 A15 15 0 0 1 35 19 V47 Z" fill="#0E3B4A"/><path d="M10 47 V20 A10 10 0 0 1 30 20 V47 Z" fill="#CFE9EE"/><circle cx="20" cy="24" r="4.6" fill="#D9734E"/><rect x="10" y="32" width="20" height="15" fill="#3FA7B5"/><path d="M12.5 37.5 q1.9 -1.5 3.8 0 t3.8 0 t3.8 0 t3.8 0" stroke="#F7F1E8" stroke-width="1.2" fill="none"/></svg><span class="logo-txt"><span class="wm">Domi<span>find</span></span><small class="tagline">Your home, found.</small></span></a>
+    <div>Limassol · Paphos · Larnaca · Nicosia · Famagusta</div>
+    <div><a class="foot-wa" href="https://wa.me/35795564882" target="_blank" rel="noopener">💬 WhatsApp +357 95 564 882</a></div>
+    <div>© 2026 Domifind · Cyprus</div>
+  </div>
+</footer>
+
+<script>
+const DICT = {"el":{"How it works":"Πώς λειτουργεί","Why Domifind":"Γιατί Domifind","FAQ":"Συχνές ερωτήσεις","Start my search":"Ξεκινήστε την αναζήτηση","Your home, found.":"Το σπίτι σας, βρέθηκε.","100% free until you decide":"100% δωρεάν μέχρι να αποφασίσετε","We speak your language":"Μιλάμε τη γλώσσα σας","Three minutes to describe it. We'll do the rest.":"Τρία λεπτά για να το περιγράψετε. Τα υπόλοιπα τα κάνουμε εμείς.","© 2026 Domifind · Cyprus":"© 2026 Domifind · Κύπρος","Senior":"Senior","Retiring in Cyprus, or searching for your parents?":"Συνταξιοδοτείστε στην Κύπρο ή ψάχνετε σπίτι για τους γονείς σας;","Homes that are easy to live in, close to care and close to life.":"Σπίτια εύκολα στην καθημερινότητα, κοντά σε ιατρική φροντίδα και κοντά στη ζωή.","Discover Domifind Senior →":"Ανακαλύψτε το Domifind Senior →","Your calm, easy home in Cyprus":"Το ήρεμο, άνετο σπίτι σας στην Κύπρο","Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?":"Σκέφτεστε να περάσετε τη σύνταξή σας στον ήλιο; Ή ψάχνετε ένα ασφαλές, άνετο σπίτι για τους γονείς σας;","We find homes in Cyprus that are easy to live in, close to care and close to life.":"Βρίσκουμε σπίτια στην Κύπρο που είναι εύκολα στην καθημερινότητα, κοντά σε ιατρική φροντίδα και κοντά στη ζωή.","Describe my ideal home →":"Περιγράψτε το ιδανικό μου σπίτι →","What we look for in every home":"Τι ψάχνουμε σε κάθε σπίτι","Easy access":"Εύκολη πρόσβαση","Ground floor, bungalow, or a building with a lift. No difficult stairs.":"Ισόγειο, μονοκατοικία ή πολυκατοικία με ανελκυστήρα. Χωρίς δύσκολες σκάλες.","Close to care":"Κοντά στη φροντίδα","A short drive to hospitals and clinics, with a pharmacy nearby.":"Σε μικρή απόσταση από νοσοκομεία και κλινικές, με φαρμακείο κοντά.","Close to daily life":"Κοντά στην καθημερινή ζωή","Shops, cafés and the seafront within easy reach.":"Καταστήματα, καφέ και θάλασσα σε κοντινή απόσταση.","Peaceful and safe":"Ήσυχο και ασφαλές","Quiet neighbourhoods, often with an international community.":"Ήσυχες γειτονιές, συχνά με διεθνή κοινότητα.","Low maintenance":"Χαμηλή συντήρηση","Homes that are simple to look after, so you can enjoy your time.":"Σπίτια που φροντίζονται εύκολα, για να απολαμβάνετε τον χρόνο σας.","Tell us what you need":"Πείτε μας τι χρειάζεστε","Your budget, preferred area, and any mobility or health needs.":"Τον προϋπολογισμό σας, την περιοχή που προτιμάτε και τυχόν ανάγκες κινητικότητας ή υγείας.","Receive your shortlist":"Λάβετε τη λίστα σας","3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.":"3 έως 5 προσεκτικά επιλεγμένα σπίτια σε Λεμεσό, Πάφο ή Λάρνακα, το καθένα ελεγμένο.","Visit from home":"Δείτε από το σπίτι σας","We show you each home by live video call. No need to fly over until you're ready.":"Σας δείχνουμε κάθε σπίτι με ζωντανή βιντεοκλήση. Δεν χρειάζεται να ταξιδέψετε μέχρι να είστε έτοιμοι.","Decide with confidence":"Αποφασίστε με σιγουριά","When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.":"Όταν επιλέξετε το σπίτι σας, σας καθοδηγούμε στην αγορά ή την ενοικίαση. Πληρώνετε μόνο αφού αποφασίσετε.","Buying for your parents?":"Ψάχνετε για τους γονείς σας;","Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.":"Πολλοί πελάτες μας είναι γιοι και κόρες που ζουν στο εξωτερικό. Γινόμαστε τα μάτια σας επί τόπου: επισκεπτόμαστε, ελέγχουμε και σας ενημερώνουμε, ώστε να κάνετε τη σωστή επιλογή για τους ανθρώπους που αγαπάτε.","Start your search":"Ξεκινήστε την αναζήτησή σας","Find my home →":"Βρείτε το σπίτι μου →"},"ru":{"How it works":"Как это работает","Why Domifind":"Почему Domifind","FAQ":"Вопросы","Start my search":"Начать поиск","Your home, found.":"Ваш дом найден.","100% free until you decide":"100% бесплатно, пока вы не решите","We speak your language":"Мы говорим на вашем языке","Three minutes to describe it. We'll do the rest.":"Три минуты на описание. Остальное — за нами.","© 2026 Domifind · Cyprus":"© 2026 Domifind · Кипр","Senior":"Senior","Retiring in Cyprus, or searching for your parents?":"Выходите на пенсию на Кипре или ищете жильё для родителей?","Homes that are easy to live in, close to care and close to life.":"Дома, в которых легко жить, — рядом с медицинской помощью и всем необходимым.","Discover Domifind Senior →":"Узнать о Domifind Senior →","Your calm, easy home in Cyprus":"Ваш спокойный и удобный дом на Кипре","Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?":"Думаете о пенсии под солнцем? Или ищете безопасный и удобный дом для родителей?","We find homes in Cyprus that are easy to live in, close to care and close to life.":"Мы находим на Кипре дома, в которых легко жить, — рядом с медицинской помощью и всем необходимым.","Describe my ideal home →":"Описать мой идеальный дом →","What we look for in every home":"Что мы ищем в каждом доме","Easy access":"Лёгкий доступ","Ground floor, bungalow, or a building with a lift. No difficult stairs.":"Первый этаж, бунгало или дом с лифтом. Никаких сложных лестниц.","Close to care":"Рядом с медициной","A short drive to hospitals and clinics, with a pharmacy nearby.":"Недалеко от больниц и клиник, аптека поблизости.","Close to daily life":"Рядом с повседневной жизнью","Shops, cafés and the seafront within easy reach.":"Магазины, кафе и море в шаговой доступности.","Peaceful and safe":"Спокойно и безопасно","Quiet neighbourhoods, often with an international community.":"Тихие районы, часто с международным сообществом.","Low maintenance":"Простой уход","Homes that are simple to look after, so you can enjoy your time.":"Дома, за которыми легко ухаживать, чтобы вы могли наслаждаться жизнью.","Tell us what you need":"Расскажите, что вам нужно","Your budget, preferred area, and any mobility or health needs.":"Ваш бюджет, желаемый район и любые потребности, связанные с мобильностью или здоровьем.","Receive your shortlist":"Получите подборку","3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.":"3–5 тщательно отобранных домов в Лимассоле, Пафосе или Ларнаке, каждый проверен.","Visit from home":"Смотрите из дома","We show you each home by live video call. No need to fly over until you're ready.":"Мы покажем каждый дом по видеосвязи. Не нужно лететь, пока вы не будете готовы.","Decide with confidence":"Решайте уверенно","When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.":"Когда вы выберете дом, мы проведём вас через покупку или аренду. Вы платите только после того, как решили.","Buying for your parents?":"Ищете жильё для родителей?","Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.":"Многие наши клиенты — сыновья и дочери, живущие за границей. Мы становимся вашими глазами на месте: посещаем, проверяем и сообщаем вам, чтобы вы сделали правильный выбор для близких.","Start your search":"Начните поиск","Find my home →":"Найти мой дом →"},"pl":{"How it works":"Jak to działa","Why Domifind":"Dlaczego Domifind","FAQ":"FAQ","Start my search":"Zacznij szukać","Your home, found.":"Twój dom, znaleziony.","100% free until you decide":"100% za darmo, dopóki nie zdecydujesz","We speak your language":"Mówimy w Twoim języku","Three minutes to describe it. We'll do the rest.":"Trzy minuty na opis. Resztą zajmiemy się my.","© 2026 Domifind · Cyprus":"© 2026 Domifind · Cypr","Senior":"Senior","Retiring in Cyprus, or searching for your parents?":"Przechodzisz na emeryturę na Cyprze albo szukasz domu dla rodziców?","Homes that are easy to live in, close to care and close to life.":"Domy, w których łatwo się żyje, blisko opieki medycznej i codziennego życia.","Discover Domifind Senior →":"Poznaj Domifind Senior →","Your calm, easy home in Cyprus":"Twój spokojny, wygodny dom na Cyprze","Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?":"Myślisz o emeryturze w słońcu? A może szukasz bezpiecznego, wygodnego domu dla rodziców?","We find homes in Cyprus that are easy to live in, close to care and close to life.":"Znajdujemy na Cyprze domy, w których łatwo się żyje: blisko opieki medycznej i codziennego życia.","Describe my ideal home →":"Opisz mój idealny dom →","What we look for in every home":"Czego szukamy w każdym domu","Easy access":"Łatwy dostęp","Ground floor, bungalow, or a building with a lift. No difficult stairs.":"Parter, dom parterowy lub budynek z windą. Bez trudnych schodów.","Close to care":"Blisko opieki","A short drive to hospitals and clinics, with a pharmacy nearby.":"Niedaleko szpitali i przychodni, z apteką w pobliżu.","Close to daily life":"Blisko codziennego życia","Shops, cafés and the seafront within easy reach.":"Sklepy, kawiarnie i morze w zasięgu ręki.","Peaceful and safe":"Spokojnie i bezpiecznie","Quiet neighbourhoods, often with an international community.":"Ciche okolice, często z międzynarodową społecznością.","Low maintenance":"Łatwe w utrzymaniu","Homes that are simple to look after, so you can enjoy your time.":"Domy, o które łatwo dbać, abyś mógł cieszyć się czasem.","Tell us what you need":"Powiedz, czego potrzebujesz","Your budget, preferred area, and any mobility or health needs.":"Twój budżet, preferowana okolica i ewentualne potrzeby związane z mobilnością lub zdrowiem.","Receive your shortlist":"Otrzymaj listę","3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.":"3 do 5 starannie wybranych domów w Limassol, Pafos lub Larnace, każdy sprawdzony.","Visit from home":"Oglądaj z domu","We show you each home by live video call. No need to fly over until you're ready.":"Pokazujemy każdy dom podczas rozmowy wideo na żywo. Nie musisz przylatywać, dopóki nie będziesz gotowy.","Decide with confidence":"Decyduj z pewnością","When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.":"Gdy wybierzesz dom, poprowadzimy Cię przez zakup lub najem. Płacisz dopiero po podjęciu decyzji.","Buying for your parents?":"Szukasz dla rodziców?","Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.":"Wielu naszych klientów to synowie i córki mieszkający za granicą. Jesteśmy Twoimi oczami na miejscu: odwiedzamy, sprawdzamy i relacjonujemy, abyś mógł dokonać właściwego wyboru dla bliskich.","Start your search":"Zacznij wyszukiwanie","Find my home →":"Znajdź mój dom →"},"de":{"How it works":"So funktioniert's","Why Domifind":"Warum Domifind","FAQ":"FAQ","Start my search":"Suche starten","Your home, found.":"Ihr Zuhause, gefunden.","100% free until you decide":"100 % kostenlos, bis Sie sich entscheiden","We speak your language":"Wir sprechen Ihre Sprache","Three minutes to describe it. We'll do the rest.":"Drei Minuten zum Beschreiben. Den Rest erledigen wir.","© 2026 Domifind · Cyprus":"© 2026 Domifind · Zypern","Senior":"Senior","Retiring in Cyprus, or searching for your parents?":"Ruhestand auf Zypern – oder auf der Suche für Ihre Eltern?","Homes that are easy to live in, close to care and close to life.":"Häuser, in denen das Leben leicht ist – nah an medizinischer Versorgung und am Alltag.","Discover Domifind Senior →":"Domifind Senior entdecken →","Your calm, easy home in Cyprus":"Ihr ruhiges, bequemes Zuhause auf Zypern","Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?":"Sie denken an den Ruhestand in der Sonne? Oder suchen ein sicheres, komfortables Zuhause für Ihre Eltern?","We find homes in Cyprus that are easy to live in, close to care and close to life.":"Wir finden auf Zypern Häuser, in denen das Leben leicht ist – nah an medizinischer Versorgung und am Alltag.","Describe my ideal home →":"Mein ideales Zuhause beschreiben →","What we look for in every home":"Worauf wir bei jedem Zuhause achten","Easy access":"Leichter Zugang","Ground floor, bungalow, or a building with a lift. No difficult stairs.":"Erdgeschoss, Bungalow oder ein Gebäude mit Aufzug. Keine schwierigen Treppen.","Close to care":"Nah an medizinischer Versorgung","A short drive to hospitals and clinics, with a pharmacy nearby.":"Kurze Fahrt zu Krankenhäusern und Kliniken, eine Apotheke in der Nähe.","Close to daily life":"Nah am Alltag","Shops, cafés and the seafront within easy reach.":"Geschäfte, Cafés und das Meer gut erreichbar.","Peaceful and safe":"Ruhig und sicher","Quiet neighbourhoods, often with an international community.":"Ruhige Viertel, oft mit internationaler Gemeinschaft.","Low maintenance":"Pflegeleicht","Homes that are simple to look after, so you can enjoy your time.":"Häuser, die sich leicht pflegen lassen, damit Sie Ihre Zeit genießen können.","Tell us what you need":"Sagen Sie uns, was Sie brauchen","Your budget, preferred area, and any mobility or health needs.":"Ihr Budget, Ihre Wunschgegend und eventuelle Bedürfnisse bei Mobilität oder Gesundheit.","Receive your shortlist":"Erhalten Sie Ihre Auswahl","3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.":"3 bis 5 handverlesene Häuser in Limassol, Paphos oder Larnaca, jedes geprüft.","Visit from home":"Besichtigen Sie von zu Hause","We show you each home by live video call. No need to fly over until you're ready.":"Wir zeigen Ihnen jedes Zuhause per Live-Videoanruf. Sie müssen erst anreisen, wenn Sie bereit sind.","Decide with confidence":"Entscheiden Sie mit Sicherheit","When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.":"Wenn Sie Ihr Zuhause gewählt haben, begleiten wir Sie durch Kauf oder Miete. Sie zahlen erst, wenn Sie sich entschieden haben.","Buying for your parents?":"Sie suchen für Ihre Eltern?","Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.":"Viele unserer Kunden sind Söhne und Töchter, die im Ausland leben. Wir sind Ihre Augen vor Ort: Wir besichtigen, prüfen und berichten, damit Sie die richtige Wahl für Ihre Liebsten treffen.","Start your search":"Starten Sie Ihre Suche","Find my home →":"Mein Zuhause finden →"},"sv":{"How it works":"Så fungerar det","Why Domifind":"Varför Domifind","FAQ":"Vanliga frågor","Start my search":"Starta min sökning","Your home, found.":"Ditt hem, hittat.","100% free until you decide":"100 % gratis tills du bestämmer dig","We speak your language":"Vi talar ditt språk","Three minutes to describe it. We'll do the rest.":"Tre minuter att beskriva. Vi gör resten.","© 2026 Domifind · Cyprus":"© 2026 Domifind · Cypern","Senior":"Senior","Retiring in Cyprus, or searching for your parents?":"Går du i pension på Cypern, eller letar du åt dina föräldrar?","Homes that are easy to live in, close to care and close to life.":"Bostäder som är enkla att bo i, nära vård och nära vardagen.","Discover Domifind Senior →":"Upptäck Domifind Senior →","Your calm, easy home in Cyprus":"Ditt lugna, bekväma hem på Cypern","Thinking of retiring in the sun? Or looking for a safe, comfortable home for your parents?":"Funderar du på att gå i pension i solen? Eller letar du efter ett tryggt, bekvämt hem åt dina föräldrar?","We find homes in Cyprus that are easy to live in, close to care and close to life.":"Vi hittar bostäder på Cypern som är enkla att bo i, nära vård och nära vardagen.","Describe my ideal home →":"Beskriv mitt drömhem →","What we look for in every home":"Det här letar vi efter i varje bostad","Easy access":"Enkel tillgänglighet","Ground floor, bungalow, or a building with a lift. No difficult stairs.":"Bottenvåning, enplanshus eller en byggnad med hiss. Inga besvärliga trappor.","Close to care":"Nära vård","A short drive to hospitals and clinics, with a pharmacy nearby.":"Kort bilresa till sjukhus och kliniker, med apotek i närheten.","Close to daily life":"Nära vardagen","Shops, cafés and the seafront within easy reach.":"Butiker, kaféer och havet inom bekvämt avstånd.","Peaceful and safe":"Lugnt och tryggt","Quiet neighbourhoods, often with an international community.":"Lugna bostadsområden, ofta med en internationell gemenskap.","Low maintenance":"Lättskött","Homes that are simple to look after, so you can enjoy your time.":"Bostäder som är enkla att sköta, så att du kan njuta av din tid.","Tell us what you need":"Berätta vad du behöver","Your budget, preferred area, and any mobility or health needs.":"Din budget, önskat område och eventuella behov kring rörlighet eller hälsa.","Receive your shortlist":"Få din lista","3 to 5 hand-picked homes in Limassol, Paphos or Larnaca, each one checked.":"3 till 5 handplockade bostäder i Limassol, Paphos eller Larnaca, var och en kontrollerad.","Visit from home":"Titta hemifrån","We show you each home by live video call. No need to fly over until you're ready.":"Vi visar varje bostad via livevideosamtal. Du behöver inte resa hit förrän du är redo.","Decide with confidence":"Bestäm dig tryggt","When you choose your home, we guide you through the purchase or rental. You only pay once you've decided.":"När du har valt ditt hem guidar vi dig genom köpet eller hyran. Du betalar först när du har bestämt dig.","Buying for your parents?":"Letar du åt dina föräldrar?","Many of our clients are sons and daughters living abroad. We become your eyes on the ground: we visit, check and report back, so you can make the right choice for the people you love.":"Många av våra kunder är söner och döttrar som bor utomlands. Vi blir dina ögon på plats: vi besöker, kontrollerar och rapporterar, så att du kan göra rätt val för dem du älskar.","Start your search":"Starta din sökning","Find my home →":"Hitta mitt hem →"}};
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const TXT=[];
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest("script,style,svg,[data-dyn]"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let n;while(n=w.nextNode())TXT.push({n,en:n.nodeValue});})();
+const TITLES={en:"Domifind Senior — Easy homes in Cyprus for retirees",el:"Domifind Senior — Άνετα σπίτια στην Κύπρο",ru:"Domifind Senior — удобные дома на Кипре",pl:"Domifind Senior — wygodne domy na Cyprze",de:"Domifind Senior — Bequeme Häuser auf Zypern",sv:"Domifind Senior — bekväma bostäder på Cypern"};
+function applyLang(l){
+  document.documentElement.lang=l;
+  TXT.forEach(o=>{const k=o.en.trim(),D=DICT[l];o.n.nodeValue=(D&&D[k])?o.en.replace(k,D[k]):o.en});
+  $("#langSel").value=l; document.title=TITLES[l]||TITLES.en;
+  try{localStorage.setItem("domifind-lang",l)}catch(e){}
+}
+$("#langSel").onchange=e=>applyLang(e.target.value);
+let start="en";
+try{start=localStorage.getItem("domifind-lang")||""}catch(e){}
+if(!start){const nl=(navigator.language||"").toLowerCase().slice(0,2);start=["ru","el","pl","de","sv"].includes(nl)?nl:"en";}
+const hl=location.hash.slice(1); if(["en","el","ru","pl","de","sv"].includes(hl)) start=hl;
+applyLang(start);
+</script>
+</body>
+</html>
